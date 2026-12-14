@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa de Carnes Iquiririm</title>
+<meta name="claude:search" content="Site de um açougue com tabela de cortes bovinos, suínos e aves, uma lista de assados, uma tabela especial de Natal e preços por quilo, onde o cliente monta o pedido e envia pelo WhatsApp. Visual limpo em vermelho e branco, com o logo da casa no topo. Parecido com um cardápio digital ou uma vitrine de açougue online.">
+<style>
+/* VOICE: limpo e confiante, como um balcão de açougue bem organizado.
+   IDEA: a vitrine refrigerada: cortes alinhados com etiqueta de preço por kg.
+   PICTURE: logo grande sobre o vermelho da marca, com o boi em destaque.
+   COLOUR and TYPE: vermelho #a12831 + branco + carvão; fonte do sistema Apple (SF Pro) com Inter de reserva.
+   LAYOUT: faixa vermelha, abas de categoria, lista de cortes, sacola fixa que leva ao WhatsApp. */
+:root{color-scheme:light dark;--red:#a12831;--red2:#7f1d25;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#e5e5ea,#2c2c2e);--wa:#25d366}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,a:focus-visible{outline:3px solid #0a84ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
+.top img{height:30px;width:auto}
+.top nav{display:flex;gap:22px;font-size:14px}
+.top nav a{text-decoration:none;opacity:.9}
+.top nav a:hover{opacity:1}
+@media(max-width:640px){.top nav{display:none}}
+.hero{background:var(--red);color:#fff;text-align:center;padding:clamp(40px,8vw,96px) 0 clamp(44px,7vw,80px)}
+.hero img{width:min(720px,92%);height:auto;display:block;margin:0 auto}
+.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.08;font-weight:700;margin-top:clamp(28px,4vw,44px)}
+.hero p{font-size:clamp(17px,2vw,21px);opacity:.88;max-width:560px;margin:14px auto 0}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none}
+.btn.w{background:#fff;color:var(--red)}
+.btn.o{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn:hover{transform:scale(1.02)}
+.btn{transition:transform .2s}
+.note{font-size:13px;color:var(--mut);text-align:center;margin:18px 0 0}
+</style>
+<header class="top">
+  <div class="wrap">
+    <img src="logo.png" alt="Casa de Carnes Iquiririm">
+    <nav><a href="#natal">Natal</a><a href="#assados" id="navAss" hidden>Assados</a><a href="#cortes">Cortes</a><a href="#como">Como pedir</a><a href="#onde">Onde estamos</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <img src="logo.png" alt="Casa de Carnes Iquiririm" width="925" height="230">
+    <p class="st hst" id="st1"></p>
+    <h1>Carne de verdade, cortada na hora.</h1>
+    <p>Escolha seus cortes, monte o pedido aqui e envie direto pelo WhatsApp. A gente separa e deixa pronto pra você.</p>
+    <div class="cta">
+      <a class="btn w" href="#natal">Ver tabela de Natal</a>
+      <a class="btn o" href="#cortes">Cortes e preços</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{padding:clamp(48px,7vw,88px) 0}
+.sec h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:700}
+.sec .sub{color:var(--mut);font-size:18px;margin:10px 0 0;max-width:600px}
+.busca{display:block;width:100%;max-width:440px;margin-top:24px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px inherit;font-family:inherit}
+.busca:focus{outline:3px solid #0a84ff;outline-offset:1px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0 22px;padding-bottom:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:40px;padding:0 18px;border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;font-weight:500;border:1px solid var(--line)}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
+.vazio{color:var(--mut);padding:20px 0}
+.item{background:var(--card);border-radius:20px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.item .r{display:flex;flex-direction:column;gap:2px}
+.item h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.item .p{font-weight:600;white-space:nowrap;color:var(--red)}
+:root[data-theme=dark] .item .p{color:#ff6b75}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .item .p{color:#ff6b75}}
+.item .d{color:var(--mut);font-size:15px;margin:0;flex:1}
+.qty{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;gap:8px 10px}
+.add{min-height:44px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;font-size:15px}
+.step{display:flex;align-items:center;background:var(--bg);border-radius:999px}
+.step button{width:44px;height:44px;border-radius:50%;background:transparent;color:var(--ink);font-size:22px;line-height:1}
+.step span{min-width:76px;text-align:center;font-weight:600;font-size:15px;white-space:nowrap}
+.sub2{font-size:14px;color:var(--mut);white-space:nowrap}
+</style>
+<style>
+#natal{background:var(--card)}
+#natal h2 span{color:var(--red)}
+.selo{display:inline-block;background:var(--red);color:#fff;font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+#natal .item{background:var(--bg)}
+#natal .step,#cortes .step{background:var(--card)}
+#cortes{background:var(--card)}
+#assados[hidden]+#cortes{background:var(--bg)}
+#assados[hidden]+#cortes .item,#assados[hidden]+#cortes .tab:not([aria-pressed=true]),#assados[hidden]+#cortes .busca,#assados[hidden]+#cortes .step{background:var(--card)}
+#assados[hidden]+#cortes .item .step{background:var(--bg)}
+#cortes .item,#cortes .tab:not([aria-pressed=true]),#cortes .busca{background:var(--bg)}
+.un{font-size:14px;color:var(--mut);font-weight:500}
+</style>
+<section class="sec" id="natal">
+  <div class="wrap">
+    <span class="selo">Especial de Natal</span>
+    <h2>Tabela de Natal! 🎄</h2>
+    <p class="sub">Garanta a ceia: escolha os itens e mande o pedido pelo WhatsApp junto com o resto da sua compra.</p>
+    <div class="grid" id="natlist" style="margin-top:28px"></div>
+  </div>
+</section>
+
+<section class="sec" id="assados" hidden>
+  <div class="wrap">
+    <h2>Assados 🍗</h2>
+    <p class="sub">Prontos pra servir. Preços por quilo.</p>
+    <div class="grid" id="asslist" style="margin-top:28px"></div>
+  </div>
+</section>
+
+<section class="sec" id="cortes">
+  <div class="wrap">
+    <h2>Nossos cortes</h2>
+    <p class="sub">Preços por quilo. Peça por peso ou por valor (ex.: R$ 50 de carne moída). No pedido por peso, o valor final é confirmado no WhatsApp depois da pesagem.</p>
+    <input class="busca" id="busca" type="search" placeholder="Buscar corte (ex.: picanha, linguiça)" aria-label="Buscar corte">
+    <div class="tabs" id="tabs" role="toolbar" aria-label="Categorias"></div>
+    <div class="grid" id="lista"></div>
+    
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:28px;margin-top:34px}
+.steps div{border-top:1px solid var(--line);padding-top:18px}
+.steps b{display:block;font-size:20px;letter-spacing:-.01em;margin-bottom:6px}
+.steps p{margin:0;color:var(--mut);font-size:16px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;margin-bottom:12px}
+</style>
+<section class="sec" id="como">
+  <div class="wrap">
+    <h2>Como pedir</h2>
+    <div class="steps">
+      <div><span class="num">1</span><b>Escolha os cortes</b><p>Peça por peso, a partir de 200 g, ou por valor, tipo “R$ 50 de carne moída”.</p></div>
+      <div><span class="num">2</span><b>Envie pelo WhatsApp</b><p>O pedido vai prontinho, com observações como “bife fino” ou “moer duas vezes”.</p></div>
+      <div><span class="num">3</span><b>Retire ou receba</b><p>A gente confirma o valor final e separa pra retirada, ou combina a entrega com você.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#onde{background:var(--card)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:30px}
+.box{background:var(--bg);border-radius:24px;padding:26px}
+.box h3{font-size:20px;font-weight:600;margin-bottom:12px}
+.hr{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+.hr:last-child{border:0}
+.hr span:last-child{white-space:nowrap;font-weight:500}
+.box p{margin:0 0 8px;color:var(--mut)}
+.box .btn{background:var(--red);color:#fff;margin-top:10px}
+.hr.hoje{font-weight:700}.hr.hoje span:first-child::after{content:" · hoje";color:var(--mut);font-weight:500}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin:0 0 10px}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff453a}
+.st.ab{color:#1a9a4a}.st.ab::before{background:#30d158}
+:root[data-theme=dark] .st.ab{color:#30d158}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .st.ab{color:#30d158}}
+.hst{background:rgba(255,255,255,.16);color:#fff!important;padding:7px 14px;border-radius:999px;margin:clamp(24px,4vw,36px) 0 0}
+.hst+h1{margin-top:16px!important}
+.hst.ab{background:#dcfce7;color:#14532d!important;box-shadow:0 0 0 4px rgba(220,252,231,.35)}
+.hst.ab::before{background:#16a34a;animation:pulso 1.6s ease-out infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(22,163,74,.6)}100%{box-shadow:0 0 0 8px rgba(22,163,74,0)}}
+</style>
+<section class="sec" id="onde">
+  <div class="wrap">
+    <h2>Onde estamos</h2>
+    <div class="info">
+      <div class="box">
+        <h3>Horário de funcionamento</h3>
+        <p class="st" id="st2"></p>
+        <div id="hrs"></div>
+      </div>
+      <div class="box">
+        <h3>Endereço e contato</h3>
+        <p>Rua Iquiririm, 534 · Butantã, São Paulo – SP · CEP 05586-001</p>
+        <p>WhatsApp: (11) 99198-6460</p>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rua+Iquiririm%2C+534%2C+Butant%C3%A3%2C+S%C3%A3o+Paulo+-+SP%2C+05586-001" target="_blank" rel="noopener">Abrir no Google Maps</a>
+        <a class="btn" style="background:var(--wa)" href="https://wa.me/5511991986460" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--red);color:rgba(255,255,255,.85);text-align:center;padding:40px 0 120px;font-size:14px}
+footer img{height:44px;width:auto;margin-bottom:12px}
+.bag{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:30;width:min(560px,calc(100% - 24px));background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 40px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bag.on{transform:translate(-50%,0)}
+.bag .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 20px}
+.bag .t{font-size:14px;color:var(--mut)}
+.bag .v{font-size:19px;font-weight:700;white-space:nowrap}
+.bag .x{display:flex;gap:8px}
+.ver{min-height:46px;padding:0 22px;border-radius:999px;background:var(--wa);color:#fff;font-weight:600;font-size:16px;white-space:nowrap}
+.wa{min-height:44px;padding:0 18px;border-radius:999px;background:var(--wa);color:#fff;font-weight:600;font-size:15px;white-space:nowrap}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sh{position:relative;background:var(--card);width:100%;max-width:520px;max-height:94vh;max-height:94dvh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:620px){.ov{align-items:center}.sh{border-radius:24px}}
+body.lock{overflow:hidden}
+.sh h2{font-size:26px;font-weight:700;margin-right:50px}
+.sh .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:var(--bg);color:var(--ink);font-size:24px;line-height:1}
+.li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.li b{font-weight:600;display:block}.li small{color:var(--mut);font-size:14px}
+.li .step{background:var(--bg);flex:none}
+.li .step button{width:38px;height:38px;font-size:20px}.li .step span{min-width:54px;font-size:14px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:19px;margin-top:14px}
+label.f{display:block;font-weight:600;font-size:15px;color:var(--mut);margin:18px 0 6px}
+.sh input[type=text],.sh textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.4 inherit;font-family:inherit;padding:12px 14px}
+.sh textarea{min-height:70px;resize:vertical}
+.sh input:focus,.sh textarea:focus{outline:3px solid #0a84ff;outline-offset:1px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--bg);border-radius:12px;padding:3px}
+.seg.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;text-align:center;padding:4px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+:root[data-theme=dark] .seg label:has(input:checked){background:#3a3a3c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg label:has(input:checked){background:#3a3a3c}}
+.seg label:has(input:focus-visible){outline:3px solid #0a84ff}
+.hint{margin:6px 2px 0;font-size:14px;color:var(--mut)}
+.hid{display:none}
+.pix{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(50,188,173,.12);border:1px solid rgba(50,188,173,.4)}
+.pix .pk{display:flex;flex-direction:column}.pix small{font-size:13px;color:var(--mut)}.pix b{font-size:17px;white-space:nowrap}
+.pix button{min-height:44px;border-radius:999px;padding:0 18px;font-weight:600;background:#32bcad;color:#fff;flex:none}
+.pix.hid{display:none}
+.err{color:#ff453a;font-size:14px;font-weight:600;margin:10px 0 0;min-height:1px}
+.send{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:14px;border-radius:999px;background:var(--wa);color:#fff;font-weight:600;font-size:17px;text-decoration:none}
+.limpar{background:none;color:var(--red);font-size:14px;font-weight:600;padding:10px 0;min-height:44px}
+@media(max-width:480px){.bag .bar{padding-left:16px}}
+</style>
+<footer>
+  <img src="logo.png" alt="Casa de Carnes Iquiririm">
+  <div>Rua Iquiririm, 534 · Butantã, São Paulo – SP · (11) 99198-6460</div>
+  <div>© 2026 Casa de Carnes Iquiririm</div>
+</footer>
+
+<style>
+/* Suavizar: menos peso, cantos mais redondos, sombras leves e movimento macio */
+html{scroll-behavior:smooth}
+.sec h2,.hero h1,.sh h2{font-weight:600;letter-spacing:-.025em}
+.item h3{font-weight:500}
+.item{border-radius:22px;box-shadow:0 1px 3px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04);transition:transform .25s ease,box-shadow .25s ease}
+@media(hover:hover){.item:hover{transform:translateY(-2px);box-shadow:0 2px 6px rgba(0,0,0,.05),0 14px 32px rgba(0,0,0,.07)}}
+.add{background:rgba(161,40,49,.1);color:var(--red);font-weight:600;transition:background .2s ease,transform .15s ease}
+.add:hover{background:rgba(161,40,49,.16)}
+.porv{min-height:44px;padding:0 16px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:15px;transition:transform .15s ease,background .2s ease}
+.porv:active{transform:scale(.96)}
+.qty:has(.porv){justify-content:flex-start}
+.foto{display:block;width:100%;height:100px;object-fit:contain;margin:0 0 6px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.18));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.item:hover .foto{transform:scale(1.04) rotate(-1deg)}}
+@media(max-width:600px){
+ .item:has(.foto){display:grid;grid-template-columns:minmax(0,1fr) 84px;column-gap:12px;align-items:center}
+ .item:has(.foto) .foto{grid-column:2;grid-row:1;width:84px;height:60px;margin:0}
+ .item:has(.foto) .r{grid-column:1;grid-row:1}
+ .item:has(.foto)>*:not(.foto):not(.r){grid-column:1/-1}
+}
+.qty+.qty{padding-top:8px}
+:root[data-theme=dark] .add{background:rgba(255,107,117,.16);color:#ff8a92}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .add{background:rgba(255,107,117,.16);color:#ff8a92}}
+.item .p{font-weight:500}
+.btn,.tab,.ver,.send,.step button,.add,.pix button{transition:transform .15s ease,background .2s ease,opacity .2s ease}
+.btn:active,.tab:active,.ver:active,.send:active,.step button:active,.add:active{transform:scale(.96)}
+.btn:hover{transform:none;opacity:.92}
+.tab{transition:background .25s ease,color .25s ease}
+.hero{background:linear-gradient(180deg,#a12831 0%,#a12831 70%,#9a2530 100%)}
+.top{box-shadow:none}
+.box,.kit{border-radius:26px}
+.ov{display:flex;opacity:0;pointer-events:none;transition:opacity .3s ease;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.ov.on{opacity:1;pointer-events:auto}
+.sh{animation:none;transform:translateY(30px);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.ov.on .sh{transform:none}
+.bag{transition:transform .45s cubic-bezier(.2,.8,.2,1);border-radius:24px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.st.hst{font-weight:500}
+.selo{background:rgba(161,40,49,.1);color:var(--red);font-weight:500}
+.pop{animation:pop .42s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{0%{transform:scale(.82);opacity:.2}100%{transform:scale(1);opacity:1}}
+.sobe{display:inline-block;animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes sobe{0%{transform:translateY(8px);opacity:0}100%{transform:none;opacity:1}}
+.desce{display:inline-block;animation:desce .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes desce{0%{transform:translateY(-8px);opacity:0}100%{transform:none;opacity:1}}
+.bump{animation:bump .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.035)}100%{transform:scale(1)}}
+.fade{animation:fd .35s ease}
+@keyframes fd{0%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}
+.bag{transition:transform .55s cubic-bezier(.34,1.3,.64,1),opacity .35s ease;opacity:0}
+.bag.on{opacity:1}
+.bag .v{font-variant-numeric:tabular-nums}
+[data-ver]{cursor:pointer}
+.sh .x{z-index:5}
+.pvs .pvimg{display:block;width:100%;height:clamp(200px,42vh,320px);object-fit:contain;margin:6px 0 14px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.2))}
+.pvs .cat{font-size:14px;color:var(--mut);font-weight:500}
+.pvs h2{font-size:28px;margin:4px 50px 4px 0}
+.pvs .pp{font-size:20px;font-weight:600;color:var(--red);margin:0}
+:root[data-theme=dark] .pvs .pp{color:#ff6b75}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pvs .pp{color:#ff6b75}}
+.pvs .qty{margin-top:18px;padding-top:0}
+.pvs .step{background:var(--bg)}
+.pvs .hint{margin-top:14px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+</style>
+<div class="bag" id="bag" aria-live="polite">
+  <div class="bar">
+    <div><div class="t" id="bt">0 itens</div><div class="v" id="bv">R$ 0,00</div></div>
+    <button class="ver" id="ver">Ver pedido</button>
+  </div>
+</div>
+
+<div class="ov" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvT"><div class="sh pvs">
+  <button class="x" type="button" id="pvX" aria-label="Fechar">×</button>
+  <div id="pvB"></div>
+</div></div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="cTitle"><div class="sh">
+  <button class="x" type="button" id="fechar" aria-label="Fechar">×</button>
+  <h2 id="cTitle">Seu pedido</h2>
+  <div id="cList"></div>
+  <button class="limpar" type="button" id="limpar">Limpar pedido</button>
+  <div class="tot"><span>Total</span><span id="cTot"></span></div>
+  <p class="hint">Na balança o peso nunca fica exato, então os valores com ≈ são aproximados. O valor final é confirmado no WhatsApp depois da pesagem.</p>
+  <label class="f" for="obs">Observações</label>
+  <textarea id="obs" placeholder="Ex.: bife fino, moer duas vezes, separar em pacotes de 500 g"></textarea>
+  <label class="f">Como você quer receber?</label>
+  <div class="seg"><label><input type="radio" name="mode" value="Retirada" checked><span>Retirar</span></label><label><input type="radio" name="mode" value="Entrega"><span>Entrega</span></label></div>
+  <label class="f" for="cName">Seu nome</label>
+  <input type="text" id="cName" autocomplete="name">
+  <div id="addrBox" class="hid">
+    <label class="f" for="cAddr">Endereço com número e complemento</label>
+    <input type="text" id="cAddr" autocomplete="street-address">
+    <p class="hint">A taxa de entrega é combinada no WhatsApp.</p>
+  </div>
+  <label class="f">Pagamento</label>
+  <div class="seg t3"><label><input type="radio" name="pay" value="Pix" checked><span>Pix</span></label><label><input type="radio" name="pay" value="Cartão"><span>Cartão</span></label><label><input type="radio" name="pay" value="Dinheiro"><span>Dinheiro</span></label></div>
+  <div id="pixBox" class="pix"><span class="pk"><small>Chave Pix (CNPJ)</small><b>04.534.682/0001-73</b></span><button type="button" id="pixCp">Copiar</button></div>
+  <p class="hint" id="pixN">Espere a gente confirmar o valor final no WhatsApp, faça o Pix e mande o comprovante na conversa.</p>
+  <div id="trocoBox" class="hid"><label class="f" for="cTroco">Troco pra quanto?</label><input type="text" id="cTroco" inputmode="decimal" placeholder="Ex.: 100"></div>
+  <p class="err" id="cErr"></p>
+  <a class="send" id="enviar" href="#" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+</div></div>
+
+<script>
+{
+const WHATS='5511991986460';
+const MOSTRAR_ASSADOS=false; // depois do Natal: trocar para true
+if(MOSTRAR_ASSADOS){document.getElementById('assados').hidden=false;document.getElementById('navAss').hidden=false}
+const CORTES=[
+ {c:'Bovinos',n:'Filé mignon',p:119.99,img:'img/file-mignon.webp'},
+ {c:'Bovinos',n:'Picanha',p:119.99,img:'img/picanha.webp?v=2'},
+ {c:'Bovinos',n:'Alcatra',p:74.99,img:'img/alcatra.webp'},
+ {c:'Bovinos',n:'Contrafilé',p:74.99,img:'img/contrafile.webp'},
+ {c:'Bovinos',n:'Coxão mole',p:64.99,img:'img/coxao-mole.webp'},
+ {c:'Bovinos',n:'Lagarto',p:59.99,img:'img/lagarto-cru.webp'},
+ {c:'Bovinos',n:'Coxão duro',p:59.99,img:'img/coxao-duro.webp'},
+ {c:'Bovinos',n:'Patinho',p:59.99,img:'img/patinho.webp'},
+ {c:'Bovinos',n:'Bife a rolê',p:59.99,img:'img/bife-a-role.webp?v=2'},
+ {c:'Bovinos',n:'Miolo de acém',p:59.99,img:'img/miolo-acem.webp'},
+ {c:'Bovinos',n:'Músculo',p:53.99,img:'img/musculo.webp'},
+ {c:'Bovinos',n:'Acém',p:53.99,img:'img/acem.webp'},
+ {c:'Bovinos',n:'Costela',p:41.99,img:'img/costela-crua.webp?v=2'},
+ {c:'Bovinos',n:'Rabada',p:46.99,img:'img/rabada.webp'},
+ {c:'Bovinos',n:'Maminha',p:59.99,img:'img/maminha.webp'},
+ {c:'Bovinos',n:'Fraldinha',p:57.99,img:'img/fraldinha.webp'},
+ {c:'Bovinos',n:'Carne salgada',p:59.99,img:'img/carne-salgada.webp'},
+ {c:'Bovinos',n:'Bucho',p:24.99,img:'img/bucho.webp'},
+ {c:'Bovinos',n:'Mocotó',p:19.99,img:'img/mocoto.webp'},
+ {c:'Bovinos',n:'Osso buco',p:46.99,img:'img/osso-buco.webp'},
+ {c:'Bovinos',n:'Fígado',p:29.99,img:'img/figado.webp'},
+ {c:'Bovinos',n:'Paleta',p:59.99,img:'img/paleta.webp'},
+ {c:'Bovinos',n:'Capa de filé',p:56.99,img:'img/capa-de-file.webp'},
+ {c:'Bovinos',n:'Cupim',p:54.99,img:'img/cupim-cru.webp'},
+ {c:'Bovinos',n:'Peixinho',p:57.99,img:'img/peixinho.webp'},
+ {c:'Bovinos',n:'Peito bovino',p:53.99,img:'img/peito-bovino.webp'},
+ {c:'Bovinos',n:'Hambúrguer artesanal',p:53.99,img:'img/hamburguer.webp?v=2'},
+ {c:'Suínos',n:'Bisteca',p:26.99,img:'img/bisteca.webp'},
+ {c:'Suínos',n:'Costelinha suína',p:39.99,img:'img/costelinha-crua.webp'},
+ {c:'Suínos',n:'Bacon Aurora',p:59.99,img:'img/bacon.webp'},
+ {c:'Suínos',n:'Barriga',p:29.99,img:'img/barriga.webp'},
+ {c:'Suínos',n:'Toucinho',p:19.99,img:'img/toucinho.webp'},
+ {c:'Suínos',n:'Pernil sem osso',p:29.99,img:'img/pernil-sem-osso.webp'},
+ {c:'Suínos',n:'Pernil',p:26.99,img:'img/pernil-cru.webp'},
+ {c:'Suínos',n:'Lombo suíno',p:39.99,img:'img/lombo.webp'},
+ {c:'Aves',n:'Filé de frango',p:29.99,img:'img/file-frango.webp'},
+ {c:'Aves',n:'Coxa com sobrecoxa',p:14.99,img:'img/coxa-crua.webp'},
+ {c:'Aves',n:'Peito sem osso',p:29.99,img:'img/peito-sem-osso.webp'},
+ {c:'Aves',n:'Sobrecoxa',p:19.99,img:'img/sobrecoxa.webp'},
+ {c:'Aves',n:'Strogonoff de frango',p:31.99,img:'img/strogonoff.webp'},
+ {c:'Diversos',n:'Maionese',p:49.99,img:'img/maionese.webp'},
+ {c:'Assados',n:'Coxa com sobrecoxa assada',p:39.99,img:'img/coxa-sobrecoxa.webp?v=2'},
+ {c:'Assados',n:'Costela assada',p:79.99,img:'img/costela.webp'},
+ {c:'Assados',n:'Linguiça assada',p:59.99,img:'img/linguica.webp'},
+ {c:'Assados',n:'Pernil assado',p:59.99,img:'img/pernil.webp?v=2'},
+ {c:'Assados',n:'Maminha assada',p:119.99},
+ {c:'Assados',n:'Costelinha assada',p:79.99,img:'img/costelinha-suina.webp'},
+ {c:'Assados',n:'Picanha assada',p:169.99},
+ {c:'Assados',n:'Cupim assado',p:110.0,img:'img/cupim.webp'},
+ {c:'Assados',n:'Rocambole',p:99.99,img:'img/rocambole.webp'},
+ {c:'Assados',n:'Lagarto assado',p:110.0,img:'img/lagarto.webp'},
+ {c:'Diversos',n:'Linguiça Aurora',p:29.99,img:'img/linguica-aurora.webp'},
+ {c:'Diversos',n:'Linguiça calabresa',p:39.99,img:'img/calabresa.webp'},
+ {c:'Diversos',n:'Linguiça Sadia',p:28.99,img:'img/linguica-sadia.webp'},
+ {c:'Diversos',n:'Filé empanado',p:39.99,img:'img/file-empanado.webp'},
+ {c:'Diversos',n:'Nuggets',p:29.99,img:'img/nuggets.webp'}
+];
+const KITS=[];
+const NATAL=[
+ {n:'Frango inteiro',p:70.00,u:'un',img:'img/frango-inteiro.webp'},
+ {n:'Coxa com sobrecoxa',p:39.99,img:'img/coxa-sobrecoxa.webp?v=2'},
+ {n:'Costela',p:79.99,img:'img/costela.webp'},
+ {n:'Maminha',p:139.99,img:'img/maminha-natal.webp'},
+ {n:'Rocambole de carne moída',p:89.99,img:'img/rocambole.webp'},
+ {n:'Lagarto',p:119.99,img:'img/lagarto.webp'},
+ {n:'Pernil',p:59.99,img:'img/pernil.webp?v=2'},
+ {n:'Costelinha suína',p:89.99,img:'img/costelinha-suina.webp'},
+ {n:'Linguiça',p:59.99,img:'img/linguica.webp'},
+ {n:'Cupim',p:110.00,img:'img/cupim.webp'}
+];
+const un=v=>v+(v>1?' un.':' un.');
+const cats=['Todos',...new Set(CORTES.map(x=>x.c).filter(c=>c!=='Assados'))];
+let cat='Todos',q='';
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const qtd={}; // cortes: kg ; kits: unidades
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const kg=v=>v<1?Math.round(v*1000)+' g':(String(+v.toFixed(2)).replace('.',','))+' kg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let obs='',F={};
+try{const s=JSON.parse(localStorage.getItem('iqr-pedido-v3')||'{}');Object.assign(qtd,s.q||{});obs=s.o||'';F=s.f||{}}catch(e){}
+const salvar=()=>{try{localStorage.setItem('iqr-pedido-v3',JSON.stringify({q:qtd,o:obs,f:{n:$('cName').value,a:$('cAddr').value}}))}catch(e){}};
+
+function tabs(){
+ $('tabs').innerHTML=cats.map(c=>`<button class="tab" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+}
+function controle(id,texto){
+ const v=qtd[id]||0;
+ if(!v)return `<button class="add" data-add="${id}">Adicionar</button>`;
+ return `<div class="step"><button aria-label="Diminuir" data-m="${id}">−</button><span>${texto(v)}</span><button aria-label="Aumentar" data-p="${id}">+</button></div>`;
+}
+const reais=v=>'R$ '+v;
+const aprox=(r,p)=>{const g=r/p*1000;return '≈ '+(g<1000?Math.round(g/10)*10+' g':kg(+(g/1000).toFixed(2)))};
+// item por kg: pode pedir por peso ou por valor (R$)
+function bloco(id,x,u){
+ const v=qtd[id]||0;
+ if(u)return `<div class="qty">${controle(id,un)}<span class="sub2">${v?brl(v*x.p):''}</span></div>`;
+ const r=qtd[id+'$']||0;
+ if(!v&&!r)return `<div class="qty"><button class="add" data-add="${id}">Adicionar</button><button class="porv" data-add="${id}$">Por valor</button></div>`;
+ let h='';
+ if(v)h+=`<div class="qty">${controle(id,v=>'≈ '+kg(v))}<span class="sub2">≈ ${brl(v*x.p)}</span></div>`;
+ if(r)h+=`<div class="qty">${controle(id+'$',reais)}<span class="sub2">${aprox(r,x.p)}</span></div>`;
+ return h;
+}
+function lista(){
+ const L=$('lista');L.innerHTML=CORTES.map((x,i)=>({x,i})).filter(o=>o.x.c!=='Assados'&&(cat==='Todos'||o.x.c===cat)&&(!q||norm(o.x.n).includes(q))).map(({x,i})=>{
+  const id='c'+i,v=qtd[id]||0;
+  return `<div class="item">${x.img?`<img class="foto" data-ver="${id}" src="${esc(x.img)}" alt="${esc(x.n)}" loading="lazy">`:''}<div class="r"><h3 data-ver="${id}">${esc(x.n)}</h3><span class="p">${brl(x.p)}/kg</span></div>${bloco(id,x)}</div>`}).join('')||'<p class="vazio">Nenhum corte encontrado.</p>';
+}
+function assados(){
+ $('asslist').innerHTML=CORTES.map((x,i)=>({x,i})).filter(o=>o.x.c==='Assados').map(({x,i})=>{const id='c'+i,v=qtd[id]||0;
+  return `<div class="item">${x.img?`<img class="foto" data-ver="${id}" src="${esc(x.img)}" alt="${esc(x.n)}" loading="lazy">`:''}<div class="r"><h3 data-ver="${id}">${esc(x.n)}</h3><span class="p">${brl(x.p)}/kg</span></div>${bloco(id,x)}</div>`}).join('');
+}
+function natal(){
+ $('natlist').innerHTML=NATAL.map((x,i)=>{const id='n'+i,v=qtd[id]||0,u=x.u==='un';
+  return `<div class="item">${x.img?`<img class="foto" data-ver="${id}" src="${esc(x.img)}" alt="${esc(x.n)}" loading="lazy">`:''}<div class="r"><h3 data-ver="${id}">${esc(x.n)}</h3><span class="p">${brl(x.p)}${u?'/un.':'/kg'}</span></div>${bloco(id,x,u)}</div>`}).join('');
+}
+function kits(){if(!$('kitlist'))return;
+ $('kitlist').innerHTML=KITS.map((k,i)=>{const id='k'+i;
+  return `<div class="kit${k.dest?' dest':''}"><span class="gente">${esc(k.g)}</span><h3>${esc(k.n)}</h3><ul>${k.i.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="pr">${brl(k.p)}</div>${controle(id,v=>v+(v>1?' kits':' kit'))}</div>`}).join('');
+}
+function itens(){
+ return Object.entries(qtd).filter(([,v])=>v>0).map(([id,v])=>{
+  const t=id[0],rs=id.endsWith('$'),o=(t==='k'?KITS:t==='n'?NATAL:CORTES)[parseInt(id.slice(1))];
+  if(!o||(!MOSTRAR_ASSADOS&&t==='c'&&o.c==='Assados'))return null;
+  const nome=t==='n'?o.n+' (Natal)':o.n;
+  if(rs)return {id,n:nome,q:brl(v),t:v,rs:1};
+  const q=t==='k'?v+(v>1?' kits':' kit'):o.u==='un'?un(v):'≈ '+kg(v);
+  return {id,n:nome,q,t:v*o.p,ap:t!=='k'&&o.u!=='un'};
+ }).filter(Boolean);
+}
+const fmt=id=>{const t=id[0],o=t==='n'?NATAL[+id.slice(1)]:t==='c'?CORTES[+id.slice(1)]:null;return o&&o.u==='un'?un:t==='k'?(v=>v+(v>1?' kits':' kit')):kg};
+const val=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value;
+function sacola(){
+ const it=itens(),tot=it.reduce((s,x)=>s+x.t,0);
+ $('bag').classList.toggle('on',it.length>0);
+ if(!it.length&&$('ov').classList.contains('on'))fechar();
+ const ap=it.some(x=>x.ap);
+ $('bt').textContent=it.length+(it.length===1?' item':' itens')+(ap?' · valor aproximado':'');
+ $('bv').dataset.p=$('cTot').dataset.p=ap?'≈ ':'';
+ contar($('bv'),tot);
+ $('cList').innerHTML=it.map(x=>`<div class="li"><div><b>${esc(x.n)}</b><small>${x.ap?'≈ ':''}${brl(x.t)}</small></div><div class="step"><button aria-label="Diminuir" data-m="${x.id}">−</button><span>${esc(x.q)}</span><button aria-label="Aumentar" data-p="${x.id}">+</button></div></div>`).join('');
+ contar($('cTot'),tot);
+ form();
+}
+function form(){
+ const mode=val('mode'),pay=val('pay');
+ $('addrBox').classList.toggle('hid',mode!=='Entrega');
+ $('trocoBox').classList.toggle('hid',pay!=='Dinheiro');
+ $('pixN').classList.toggle('hid',pay!=='Pix');
+ $('pixBox').classList.toggle('hid',pay!=='Pix');
+ const it=itens(),tot=it.reduce((s,x)=>s+x.t,0);
+ let m='Olá, Casa de Carnes Iquiririm! Quero fazer um pedido:\n\n'+it.map(x=>x.rs?`• ${x.q} de ${x.n} (por valor)`:`• ${x.ap?x.q.replace('≈ ','aprox. '):x.q} de ${x.n} (${x.ap?'≈ ':''}${brl(x.t)})`).join('\n')+(it.some(x=>x.ap)?`\n\n*Total aproximado: ${brl(tot)}*\n(o valor final é confirmado depois da pesagem)`:`\n\n*Total: ${brl(tot)}*`);
+ if(obs.trim())m+=`\n\nObservações: ${obs.trim()}`;
+ m+=`\n\nNome: ${$('cName').value.trim()}\n`+(mode==='Entrega'?`*ENTREGA* em: ${$('cAddr').value.trim()}`:'*RETIRADA* no açougue');
+ m+=`\nPagamento: ${pay}`+(pay==='Pix'?' (chave CNPJ 04.534.682/0001-73)':'');
+ if(pay==='Dinheiro'&&$('cTroco').value.trim())m+=` (troco pra R$ ${$('cTroco').value.trim()})`;
+ $('enviar').href='https://wa.me/'+WHATS+'?text='+encodeURIComponent(m);
+}
+let last=null;
+function abrir(){last=document.activeElement;$('ov').classList.add('on');document.body.classList.add('lock');$('cErr').textContent='';$('fechar').focus()}
+let pvId=null;
+function pvObj(id){const t=id[0],i=parseInt(id.slice(1));return t==='n'?NATAL[i]:CORTES[i]}
+function pvRender(){
+ if(!pvId)return;const x=pvObj(pvId);if(!x)return;const u=x.u==='un';
+ const cat=pvId[0]==='n'?'Tabela de Natal':x.c;
+ $('pvB').innerHTML=(x.img?`<img class="pvimg" src="${esc(x.img)}" alt="${esc(x.n)}">`:'')+
+  `<span class="cat">${esc(cat)}</span><h2 id="pvT">${esc(x.n)}</h2><p class="pp">${brl(x.p)}${u?' por unidade':' o quilo'}</p>`+
+  bloco(pvId,x,u)+(u?'':'<p class="hint">Na balança o peso nunca fica exato, então o valor é aproximado e confirmado no WhatsApp.</p>');
+}
+function abrirPV(id){last=document.activeElement;pvId=id;pvRender();$('pv').classList.add('on');document.body.classList.add('lock');$('pvX').focus()}
+function fecharPV(){pvId=null;$('pv').classList.remove('on');if(!$('ov').classList.contains('on'))document.body.classList.remove('lock');last&&last.focus&&last.focus()}
+function fechar(){$('ov').classList.remove('on');document.body.classList.remove('lock');last&&last.focus&&last.focus()}
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ult=null,acao=null;
+// valor sobe/desce contando, em vez de trocar seco
+function contar(el,novo){
+ const de=+(el.dataset.v||0);el.dataset.v=novo;
+ if(calmo||(de===novo)||!el.isConnected){el.textContent=(el.dataset.p||'')+brl(novo);return}
+ cancelAnimationFrame(el._raf);const t0=performance.now(),dur=520;
+ const passo=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=(el.dataset.p||'')+brl(de+(novo-de)*e);if(k<1)el._raf=requestAnimationFrame(passo)};
+ el._raf=requestAnimationFrame(passo);
+}
+function anima(el,cls){if(!el||calmo)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+function efeitos(){
+ if(!ult)return;
+ const tudoId=document.querySelectorAll(`[data-m="${ult}"]`);
+ tudoId.forEach(b=>{const st=b.closest('.step');if(!st)return;
+  if(acao==='add')anima(st,'pop');else anima(st.querySelector('span'),acao==='p'?'sobe':'desce');
+  const q=st.closest('.qty');if(q)anima(q.querySelector('.sub2'),'fade')});
+ document.querySelectorAll(`[data-add="${ult}"]`).forEach(b=>anima(b,'pop'));
+ anima($('bag').querySelector('.bar'),'bump');
+ anima($('bt'),'fade');
+ ult=acao=null;
+}
+function tudo(){tabs();lista();natal();assados();kits();sacola();pvRender();salvar();efeitos()}
+
+document.addEventListener('click',e=>{
+ const vv=e.target.closest('[data-ver]');if(vv){abrirPV(vv.dataset.ver);return}
+ const g=e.target.closest('[data-go]');if(g){cat=g.dataset.go;tabs();lista()}
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ const passo=id=>id[0]==='k'||(id[0]==='n'&&NATAL[parseInt(id.slice(1))].u==='un')?1:.5;
+ if(d.c){cat=d.c;tabs();lista();return}
+ if(d.add){ult=d.add;acao='add';qtd[d.add]=d.add.endsWith('$')?20:1;tudo();return}
+ // por valor: de R$ 10 em R$ 10, mínimo R$ 10
+ if(d.p&&d.p.endsWith('$')){ult=d.p;acao='p';qtd[d.p]=(qtd[d.p]||0)+10;tudo();return}
+ if(d.m&&d.m.endsWith('$')){ult=d.m;acao='m';const n=(qtd[d.m]||0)-10;if(n<10)delete qtd[d.m];else qtd[d.m]=n;tudo();return}
+ // por kg: mínimo 200 g; de 100 em 100 g até 1 kg, depois de 500 em 500 g
+ const unid=id=>passo(id)===1;
+ if(d.p){ult=d.p;acao='p';const v=qtd[d.p]||0;qtd[d.p]=unid(d.p)?v+1:+(v<1?v+.1:v+.5).toFixed(1);tudo();return}
+ if(d.m){ult=d.m;acao='m';const v=qtd[d.m]||0;let n=unid(d.m)?v-1:+(v<=1?v-.1:v-.5).toFixed(1);if(!unid(d.m)&&n<.2)n=0;if(n<=0)delete qtd[d.m];else qtd[d.m]=n;tudo();return}
+ if(b.id==='ver'){abrir();return}
+ if(b.id==='fechar'){fechar();return}
+ if(b.id==='pvX'){fecharPV();return}
+ if(b.id==='pixCp'){const k='04534682000173',ok=()=>{b.textContent='Copiado!';setTimeout(()=>b.textContent='Copiar',2000)};
+  const fb=()=>{const t=document.createElement('textarea');t.value=k;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){b.textContent=k}t.remove()};
+  try{navigator.clipboard.writeText(k).then(ok,fb)}catch(e){fb()}return}
+ if(b.id==='limpar'){for(const k in qtd)delete qtd[k];obs='';$('obs').value='';tudo();return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='busca'){q=norm(e.target.value.trim());lista();return}if(e.target.id==='obs')obs=e.target.value;if(e.target.closest('#ov')){$('cErr').textContent='';salvar();form()}});
+document.addEventListener('change',e=>{if(e.target.closest('#ov'))form()});
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))fechar()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('pv').classList.contains('on'))fecharPV();else if($('ov').classList.contains('on'))fechar()});
+$('pv').addEventListener('click',e=>{if(e.target===$('pv'))fecharPV()});
+$('enviar').addEventListener('click',e=>{
+ let er='';if(!itens().length)er='Seu pedido está vazio.';else if(!$('cName').value.trim())er='Coloca seu nome, por favor.';else if(val('mode')==='Entrega'&&!$('cAddr').value.trim())er='Coloca o endereço da entrega.';
+ if(er){e.preventDefault();$('cErr').textContent=er;return}
+ form();
+});
+$('obs').value=obs;$('cName').value=F.n||'';$('cAddr').value=F.a||'';
+const H=[['Domingo',8,14],['Segunda',8,19],['Terça',8,19],['Quarta',8,19],['Quinta',8,19],['Sexta',8,19],['Sábado',8,14]];
+function horario(){
+ const n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,r=H[d];
+ $('hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="hr${i===d?' hoje':''}"><span>${H[i][0]}</span><span>${H[i][1]}h às ${H[i][2]}h</span></div>`).join('');
+ let t,ab=false;
+ if(h>=r[1]&&h<r[2]){t='Aberto agora · até '+r[2]+'h';ab=true}
+ else if(h<r[1])t='Fechado · abre hoje às '+r[1]+'h';
+ else{const nx=H[(d+1)%7];t='Fechado · abre amanhã às '+nx[1]+'h'}
+ for(const id of ['st1','st2']){$(id).textContent=t;$(id).classList.toggle('ab',ab)}
+}
+horario();setInterval(horario,60000);
+{const els=document.querySelectorAll('.sec .wrap > h2, .sec .sub, .steps > div, .box');
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  els.forEach(e=>e.classList.add('rv'));
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(e=>io.observe(e));
+ }}
+tudo();
+}
+</script>
+</body>
+</html>
