@@ -59,9 +59,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #0a84ff;outline-offset:2p
     <img src="logo.png" alt="Casa de Carnes Iquiririm" width="925" height="230">
     <p class="st hst" id="st1"></p>
     <h1>Carne de verdade, cortada na hora.</h1>
-    <p>Escolha seus cortes, monte o pedido aqui e envie direto pelo WhatsApp. A gente separa e deixa pronto pra você.</p>
+    <p>Escolha seus cortes, monte o pedido aqui e envie direto pelo WhatsApp. Nós separamos e deixamos tudo pronto para você.</p>
     <div class="cta">
-      <a class="btn w" href="#natal">Ver tabela de Natal</a>
+      <a class="btn w" href="#natal">Ver assados de Natal</a>
       <a class="btn o" href="#cortes">Cortes e preços</a>
     </div>
   </div>
@@ -98,6 +98,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #0a84ff;outline-offset:2p
 #natal h2 span{color:var(--red)}
 .selo{display:inline-block;background:var(--red);color:#fff;font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:14px}
 #natal .item{background:var(--bg)}
+.pronto{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pronto span{font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.tagas{display:inline-block;width:fit-content;align-self:flex-start;font-size:12px;font-weight:600;color:var(--red);background:rgba(161,40,49,.1);padding:3px 9px;border-radius:999px;margin-bottom:6px}
 #natal .step,#cortes .step{background:var(--card)}
 #cortes{background:var(--card)}
 #assados[hidden]+#cortes{background:var(--bg)}
@@ -108,9 +111,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #0a84ff;outline-offset:2p
 </style>
 <section class="sec" id="natal">
   <div class="wrap">
-    <span class="selo">Especial de Natal</span>
+    <span class="selo">Especial de Natal · Assados</span>
     <h2>Tabela de Natal! 🎄</h2>
-    <p class="sub">Garanta a ceia: escolha os itens e mande o pedido pelo WhatsApp junto com o resto da sua compra.</p>
+    <p class="sub">Tudo desta tabela já vem <b>assado e pronto para servir</b>. É só esquentar e levar à mesa, sem trabalho no forno. Escolha os itens e mande o pedido pelo WhatsApp junto com o resto da sua compra.</p>
+    <div class="pronto"><span>🔥 Já vem assado</span><span>🍽️ Pronto para servir</span><span>⏱️ É só esquentar</span></div>
     <div class="grid" id="natlist" style="margin-top:28px"></div>
   </div>
 </section>
@@ -118,16 +122,16 @@ button:focus-visible,a:focus-visible{outline:3px solid #0a84ff;outline-offset:2p
 <section class="sec" id="assados" hidden>
   <div class="wrap">
     <h2>Assados 🍗</h2>
-    <p class="sub">Prontos pra servir. Preços por quilo.</p>
+    <p class="sub">Prontos para servir. Preços por quilo.</p>
     <div class="grid" id="asslist" style="margin-top:28px"></div>
   </div>
 </section>
 
 <section class="sec" id="cortes">
   <div class="wrap">
-    <h2>Nossos cortes</h2>
-    <p class="sub">Preços por quilo. Peça por peso ou por valor (ex.: R$ 50 de carne moída). No pedido por peso, o valor final é confirmado no WhatsApp depois da pesagem.</p>
-    <input class="busca" id="busca" type="search" placeholder="Buscar corte (ex.: picanha, linguiça)" aria-label="Buscar corte">
+    <h2>Nossos produtos</h2>
+    <p class="sub">As carnes são vendidas por quilo, e você pode pedir por peso ou por valor, por exemplo: R$ 50,00 de carne moída. No pedido por peso, o valor final é confirmado no WhatsApp depois da pesagem. Congelados, frios e bebidas são vendidos por unidade.</p>
+    <input class="busca" id="busca" type="search" placeholder="Buscar produto (ex.: picanha, lasanha)" aria-label="Buscar produto">
     <div class="tabs" id="tabs" role="toolbar" aria-label="Categorias"></div>
     <div class="grid" id="lista"></div>
     
@@ -140,14 +144,15 @@ button:focus-visible,a:focus-visible{outline:3px solid #0a84ff;outline-offset:2p
 .steps b{display:block;font-size:20px;letter-spacing:-.01em;margin-bottom:6px}
 .steps p{margin:0;color:var(--mut);font-size:16px}
 .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;margin-bottom:12px}
+.aviso18{grid-column:1/-1;margin:0 0 6px;padding:12px 14px;border-radius:14px;background:rgba(255,59,48,.08);border:1px solid rgba(255,59,48,.25);font-size:14px;color:var(--fg,inherit)}
 </style>
 <section class="sec" id="como">
   <div class="wrap">
     <h2>Como pedir</h2>
     <div class="steps">
-      <div><span class="num">1</span><b>Escolha os cortes</b><p>Peça por peso, a partir de 200 g, ou por valor, tipo “R$ 50 de carne moída”.</p></div>
+      <div><span class="num">1</span><b>Escolha os cortes</b><p>Peça por peso (a partir de 200 g) ou por valor, por exemplo: R$ 50,00 de carne moída.</p></div>
       <div><span class="num">2</span><b>Envie pelo WhatsApp</b><p>O pedido vai prontinho, com observações como “bife fino” ou “moer duas vezes”.</p></div>
-      <div><span class="num">3</span><b>Retire ou receba</b><p>A gente confirma o valor final e separa pra retirada, ou combina a entrega com você.</p></div>
+      <div><span class="num">3</span><b>Retire ou receba</b><p>Confirmamos o valor final e separamos o pedido para retirada ou combinamos a entrega com você.</p></div>
     </div>
   </div>
 </section>
@@ -345,8 +350,8 @@ html{scroll-behavior:smooth}
   <label class="f">Pagamento</label>
   <div class="seg t3"><label><input type="radio" name="pay" value="Pix" checked><span>Pix</span></label><label><input type="radio" name="pay" value="Cartão"><span>Cartão</span></label><label><input type="radio" name="pay" value="Dinheiro"><span>Dinheiro</span></label></div>
   <div id="pixBox" class="pix"><span class="pk"><small>Chave Pix (CNPJ)</small><b>04.534.682/0001-73</b></span><button type="button" id="pixCp">Copiar</button></div>
-  <p class="hint" id="pixN">Espere a gente confirmar o valor final no WhatsApp, faça o Pix e mande o comprovante na conversa.</p>
-  <div id="trocoBox" class="hid"><label class="f" for="cTroco">Troco pra quanto?</label><input type="text" id="cTroco" inputmode="decimal" placeholder="Ex.: 100"></div>
+  <p class="hint" id="pixN">Aguarde a confirmação do valor final no WhatsApp, faça o Pix e envie o comprovante na conversa.</p>
+  <div id="trocoBox" class="hid"><label class="f" for="cTroco">Troco para quanto?</label><input type="text" id="cTroco" inputmode="decimal" placeholder="Ex.: 100"></div>
   <p class="err" id="cErr"></p>
   <a class="send" id="enviar" href="#" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
 </div></div>
@@ -386,18 +391,100 @@ const CORTES=[
  {c:'Bovinos',n:'Hambúrguer artesanal',p:53.99,img:'img/hamburguer.webp?v=2'},
  {c:'Suínos',n:'Bisteca',p:26.99,img:'img/bisteca.webp'},
  {c:'Suínos',n:'Costelinha suína',p:39.99,img:'img/costelinha-crua.webp'},
- {c:'Suínos',n:'Bacon Aurora',p:59.99,img:'img/bacon.webp'},
+ {c:'Suínos',n:'Lombo suíno',p:39.99,img:'img/lombo.webp'},
+ {c:'Suínos',n:'Pernil',p:26.99,img:'img/pernil-cru.webp'},
+ {c:'Suínos',n:'Pernil sem osso',p:29.99,img:'img/pernil-sem-osso.webp'},
  {c:'Suínos',n:'Barriga',p:29.99,img:'img/barriga.webp'},
  {c:'Suínos',n:'Toucinho',p:19.99,img:'img/toucinho.webp'},
- {c:'Suínos',n:'Pernil sem osso',p:29.99,img:'img/pernil-sem-osso.webp'},
- {c:'Suínos',n:'Pernil',p:26.99,img:'img/pernil-cru.webp'},
- {c:'Suínos',n:'Lombo suíno',p:39.99,img:'img/lombo.webp'},
+ {c:'Suínos',n:'Linguiça calabresa',p:39.99,img:'img/calabresa.webp'},
  {c:'Aves',n:'Filé de frango',p:29.99,img:'img/file-frango.webp'},
- {c:'Aves',n:'Coxa com sobrecoxa',p:14.99,img:'img/coxa-crua.webp'},
  {c:'Aves',n:'Peito sem osso',p:29.99,img:'img/peito-sem-osso.webp'},
+ {c:'Aves',n:'Coxa com sobrecoxa',p:14.99,img:'img/coxa-crua.webp'},
  {c:'Aves',n:'Sobrecoxa',p:19.99,img:'img/sobrecoxa.webp'},
  {c:'Aves',n:'Strogonoff de frango',p:31.99,img:'img/strogonoff.webp'},
+ {c:'Aves',n:'Filé empanado',p:39.99,img:'img/file-empanado.webp'},
+ {c:'Aves',n:'Nuggets',p:29.99,img:'img/nuggets.webp'},
+ {c:'Diversos',n:'Pão de alho Santa Massa',p:17.99,u:'un',img:'img/pao-de-alho.webp'},
+ {c:'Diversos',n:'Queijo coalho Quatá',p:29.99,u:'un',img:'img/queijo-coalho.webp'},
  {c:'Diversos',n:'Maionese',p:49.99,img:'img/maionese.webp'},
+ {c:'Diversos',n:'Linguiça Aurora',p:29.99,img:'img/linguica-aurora.webp'},
+ {c:'Diversos',n:'Linguiça Sadia',p:28.99,img:'img/linguica-sadia.webp'},
+ {c:'Diversos',n:'Bacon Aurora',p:59.99,img:'img/bacon.webp'},
+ {c:'Congelados',n:'Lasanha 4 queijos Seara 600 g',p:23.99,u:'un',img:'img/lasanha-4-queijos.webp'},
+ {c:'Congelados',n:'Lasanha à bolonhesa Seara 600 g',p:23.99,u:'un',img:'img/lasanha-bolonhesa.webp'},
+ {c:'Congelados',n:'Mac & Cheese com bacon Seara',p:13.99,u:'un',img:'img/mac-cheese.webp'},
+ {c:'Congelados',n:'Nhoque de batata com queijo 1 kg',p:37.99,u:'un',img:'img/nhoque.webp'},
+ {c:'Congelados',n:'Batata Aurora 1 kg',p:19.99,u:'un',img:'img/batata-aurora.webp'},
+ {c:'Congelados',n:'Batata Cristal 2 kg',p:34.99,u:'un',img:'img/batata-cristal.webp'},
+ {c:'Congelados',n:'Seleta de legumes Aurora',p:9.99,u:'un',img:'img/seleta.webp'},
+ {c:'Congelados',n:'Alho descascado 1,1 kg',p:21.00,u:'un',img:'img/alho.webp'},
+ {c:'Congelados',n:'Hambúrguer Texas Burger',p:2.50,u:'un',img:'img/texas-burger.webp'},
+ {c:'Congelados',n:'Kibe Seara',p:24.99,u:'un',img:'img/kibe.webp'},
+ {c:'Congelados',n:'Chicken Supreme Seara',p:17.99,u:'un',img:'img/chicken-supreme.webp'},
+ {c:'Congelados',n:'Filezinho empanado Seara Air Fryer',p:19.99,u:'un',img:'img/filezinho-airfryer.webp'},
+ {c:'Congelados',n:'Filé à milanesa Seara Protein',p:12.99,u:'un',img:'img/protein-milanesa.webp'},
+ {c:'Congelados',n:'Filezinho empanado multigrãos Aurora (promoção)',p:10.00,u:'un',img:'img/filezinho-multigraos.webp'},
+ {c:'Congelados',n:'Filé empanado 1,5 kg',p:59.99,u:'un',img:'img/filezinho-aurora.webp'},
+ {c:'Congelados',n:'Coxinha da asa Aurora',p:24.99,u:'un',img:'img/coxinha-asa.webp'},
+ {c:'Congelados',n:'Coração temperado Seara',p:49.99,u:'un',img:'img/coracao.webp'},
+ {c:'Congelados',n:'Moela Aurora 1 kg',p:18.00,u:'un',img:'img/moela.webp'},
+ {c:'Congelados',n:'Lombo temperado Aurora',p:49.99,img:'img/lombo-temperado.webp'},
+ {c:'Congelados',n:'Costela suína barbecue Aurora',p:64.99,u:'un',img:'img/costela-bbq.webp'},
+ {c:'Congelados',n:'Linguiça toscana apimentada Perdigão',p:27.99,u:'un',img:'img/toscana-apimentada.webp'},
+ {c:'Congelados',n:'Linguiça de pernil Perdigão Na Brasa',p:27.99,u:'un',img:'img/linguica-pernil-nabrasa.webp'},
+ {c:'Congelados',n:'Linguiça com queijo coalho Seara',p:17.99,u:'un',img:'img/linguica-coalho.webp'},
+ {c:'Congelados',n:'Linguiça de frango com bacon Seara 500 g',p:24.99,u:'un',img:'img/linguica-frango-bacon.webp'},
+ {c:'Congelados',n:'Tilápia',p:34.99,u:'un',img:'img/tilapia.webp'},
+ {c:'Congelados',n:'Merluza',p:26.99,u:'un',img:'img/merluza.webp'},
+ {c:'Frios',n:'Mortadela Aurora',p:7.99,u:'un',img:'img/mortadela.webp'},
+ {c:'Frios',n:'Presunto Aurora',p:8.99,u:'un',img:'img/presunto.webp'},
+ {c:'Frios',n:'Mussarela Aurora',p:10.99,u:'un',img:'img/mussarela.webp'},
+ {c:'Frios',n:'Linguiça fininha',p:9.99,u:'un',img:'img/linguica-fininha.webp'},
+ {c:'Frios',n:'Margarina Qualy',p:9.99,u:'un',img:'img/margarina.webp'},
+ {c:'Bebidas',n:'Coca-Cola lata 350 ml',p:6.00,u:'un',img:'img/coca-lata.webp'},
+ {c:'Bebidas',n:'Fanta laranja lata 350 ml',p:6.00,u:'un',img:'img/fanta-lata.webp'},
+ {c:'Bebidas',n:'Coca-Cola zero açúcar lata 350 ml',p:6.00,u:'un',img:'img/coca-zero-lata.webp'},
+ {c:'Bebidas',n:'Sprite sem açúcar lata 350 ml',p:6.00,u:'un',img:'img/sprite-lata.webp'},
+ {c:'Bebidas',n:'Outros refrigerantes lata 350 ml (Fanta uva, Itubaína)',p:6.00,u:'un'},
+ {c:'Bebidas',n:'Guaraná Antarctica lata 350 ml',p:5.00,u:'un',img:'img/guarana-lata.webp'},
+ {c:'Bebidas',n:'Refrigerante 200 ml (Coca-Cola, Coca sem açúcar, Sprite ou Fanta)',p:3.00,u:'un',img:'img/refri-200.webp'},
+ {c:'Bebidas',n:'Guaraná Antarctica 600 ml',p:8.00,u:'un',img:'img/guarana-600.webp'},
+ {c:'Bebidas',n:'Guaraná Antarctica 1 L',p:10.00,u:'un',img:'img/guarana-1l.webp'},
+ {c:'Bebidas',n:'Coca-Cola 2 L',p:15.00,u:'un',img:'img/coca-2l.webp'},
+ {c:'Bebidas',n:'Fanta uva ou laranja 2 L',p:13.00,u:'un',img:'img/fanta-2l.webp'},
+ {c:'Bebidas',n:'H2OH limão',p:7.00,u:'un',img:'img/h2oh.webp'},
+ {c:'Bebidas',n:'Água tônica Antarctica lata 350 ml',p:6.00,u:'un',img:'img/tonica.webp'},
+ {c:'Bebidas',n:'Suco Del Valle Frut 450 ml (vários sabores)',p:5.00,u:'un',img:'img/del-valle.webp'},
+ {c:'Bebidas',n:'Gatorade 500 ml (vários sabores)',p:8.00,u:'un',img:'img/gatorade.webp'},
+ {c:'Bebidas',n:'Red Bull 250 ml',p:12.00,u:'un',img:'img/red-bull.webp'},
+ {c:'Alcoólicas',n:'Amstel 600 ml (promoção)',p:10.00,u:'un',img:'img/amstel-600.webp'},
+ {c:'Alcoólicas',n:'Skol lata 269 ml',p:5.00,u:'un',img:'img/skol.webp'},
+ {c:'Alcoólicas',n:'Skol lata 350 ml',p:6.00,u:'un',img:'img/skol.webp'},
+ {c:'Alcoólicas',n:'Original lata 350 ml',p:7.00,u:'un',img:'img/original.webp'},
+ {c:'Alcoólicas',n:'Budweiser long neck 330 ml',p:7.00,u:'un',img:'img/budweiser.webp'},
+ {c:'Alcoólicas',n:'Estrella Galicia long neck 355 ml',p:7.00,u:'un',img:'img/estrella.webp'},
+ {c:'Alcoólicas',n:'Brahma Chopp lata 473 ml',p:8.00,u:'un',img:'img/brahma.webp'},
+ {c:'Alcoólicas',n:'Caracu lata 350 ml',p:8.00,u:'un',img:'img/caracu.webp'},
+ {c:'Alcoólicas',n:'Malzbier Itaipava long neck 355 ml',p:7.00,u:'un',img:'img/malzbier.webp'},
+ {c:'Alcoólicas',n:'Corona long neck 330 ml',p:10.00,u:'un',img:'img/corona.webp'},
+ {c:'Alcoólicas',n:'Heineken lata 350 ml',p:0,u:'un'},
+ {c:'Alcoólicas',n:'Heineken long neck 330 ml',p:0,u:'un'},
+ {c:'Alcoólicas',n:'Heineken 0.0 long neck (sem álcool)',p:0,u:'un'},
+ {c:'Alcoólicas',n:'Heineken fardo long neck',p:0,u:'un'},
+ {c:'Alcoólicas',n:'Amstel lata 350 ml',p:0,u:'un'},
+ {c:'Alcoólicas',n:'Amstel long neck',p:0,u:'un'},
+ {c:'Alcoólicas',n:'Itaipava long neck',p:0,u:'un'},
+ {c:'Alcoólicas',n:'Itaipava 0.0 (sem álcool)',p:0,u:'un'},
+ {c:'Alcoólicas',n:'Petra long neck',p:0,u:'un'},
+ {c:'Alcoólicas',n:'Spaten lata 269 ml',p:0,u:'un'},
+ {c:'Alcoólicas',n:'Baden Baden Amber lata',p:0,u:'un'},
+ {c:'Alcoólicas',n:'Baden Baden Cristal lata',p:0,u:'un'},
+ {c:'Alcoólicas',n:'Smirnoff Ice',p:0,u:'un'},
+ {c:'Bebidas',n:'Monster Energy tradicional',p:0,u:'un'},
+ {c:'Bebidas',n:'Monster Juice',p:0,u:'un'},
+ {c:'Bebidas',n:'TNT Energy Drink',p:0,u:'un'},
+ {c:'Bebidas',n:'Água mineral',p:0,u:'un'},
+ {c:'Bebidas',n:'Coca-Cola Café lata',p:0,u:'un'},
  {c:'Assados',n:'Coxa com sobrecoxa assada',p:39.99,img:'img/coxa-sobrecoxa.webp?v=2'},
  {c:'Assados',n:'Costela assada',p:79.99,img:'img/costela.webp'},
  {c:'Assados',n:'Linguiça assada',p:59.99,img:'img/linguica.webp'},
@@ -407,12 +494,7 @@ const CORTES=[
  {c:'Assados',n:'Picanha assada',p:169.99},
  {c:'Assados',n:'Cupim assado',p:110.0,img:'img/cupim.webp'},
  {c:'Assados',n:'Rocambole',p:99.99,img:'img/rocambole.webp'},
- {c:'Assados',n:'Lagarto assado',p:110.0,img:'img/lagarto.webp'},
- {c:'Diversos',n:'Linguiça Aurora',p:29.99,img:'img/linguica-aurora.webp'},
- {c:'Diversos',n:'Linguiça calabresa',p:39.99,img:'img/calabresa.webp'},
- {c:'Diversos',n:'Linguiça Sadia',p:28.99,img:'img/linguica-sadia.webp'},
- {c:'Diversos',n:'Filé empanado',p:39.99,img:'img/file-empanado.webp'},
- {c:'Diversos',n:'Nuggets',p:29.99,img:'img/nuggets.webp'}
+ {c:'Assados',n:'Lagarto assado',p:110.0,img:'img/lagarto.webp'}
 ];
 const KITS=[];
 const NATAL=[
@@ -437,8 +519,8 @@ const kg=v=>v<1?Math.round(v*1000)+' g':(String(+v.toFixed(2)).replace('.',','))
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 let obs='',F={};
-try{const s=JSON.parse(localStorage.getItem('iqr-pedido-v3')||'{}');Object.assign(qtd,s.q||{});obs=s.o||'';F=s.f||{}}catch(e){}
-const salvar=()=>{try{localStorage.setItem('iqr-pedido-v3',JSON.stringify({q:qtd,o:obs,f:{n:$('cName').value,a:$('cAddr').value}}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('iqr-pedido-v4')||'{}');Object.assign(qtd,s.q||{});obs=s.o||'';F=s.f||{}}catch(e){}
+const salvar=()=>{try{localStorage.setItem('iqr-pedido-v4',JSON.stringify({q:qtd,o:obs,f:{n:$('cName').value,a:$('cAddr').value}}))}catch(e){}};
 
 function tabs(){
  $('tabs').innerHTML=cats.map(c=>`<button class="tab" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
@@ -453,7 +535,7 @@ const aprox=(r,p)=>{const g=r/p*1000;return '≈ '+(g<1000?Math.round(g/10)*10+'
 // item por kg: pode pedir por peso ou por valor (R$)
 function bloco(id,x,u){
  const v=qtd[id]||0;
- if(u)return `<div class="qty">${controle(id,un)}<span class="sub2">${v?brl(v*x.p):''}</span></div>`;
+ if(u)return `<div class="qty">${controle(id,un)}<span class="sub2">${v?(x.p?brl(v*x.p):'preço a confirmar'):''}</span></div>`;
  const r=qtd[id+'$']||0;
  if(!v&&!r)return `<div class="qty"><button class="add" data-add="${id}">Adicionar</button><button class="porv" data-add="${id}$">Por valor</button></div>`;
  let h='';
@@ -462,9 +544,9 @@ function bloco(id,x,u){
  return h;
 }
 function lista(){
- const L=$('lista');L.innerHTML=CORTES.map((x,i)=>({x,i})).filter(o=>o.x.c!=='Assados'&&(cat==='Todos'||o.x.c===cat)&&(!q||norm(o.x.n).includes(q))).map(({x,i})=>{
-  const id='c'+i,v=qtd[id]||0;
-  return `<div class="item">${x.img?`<img class="foto" data-ver="${id}" src="${esc(x.img)}" alt="${esc(x.n)}" loading="lazy">`:''}<div class="r"><h3 data-ver="${id}">${esc(x.n)}</h3><span class="p">${brl(x.p)}/kg</span></div>${bloco(id,x)}</div>`}).join('')||'<p class="vazio">Nenhum corte encontrado.</p>';
+ const L=$('lista');L.innerHTML=(cat==='Alcoólicas'?'<p class="aviso18">🔞 Venda proibida para menores de 18 anos. Na entrega ou retirada, pode ser pedido um documento com foto.</p>':'')+CORTES.map((x,i)=>({x,i})).filter(o=>o.x.c!=='Assados'&&(cat==='Todos'||o.x.c===cat)&&(!q||norm(o.x.n).includes(q))).map(({x,i})=>{
+  const id='c'+i,v=qtd[id]||0,u=x.u==='un';
+  return `<div class="item">${x.img?`<img class="foto" data-ver="${id}" src="${esc(x.img)}" alt="${esc(x.n)}" loading="lazy">`:''}<div class="r">${x.c==='Alcoólicas'?'<span class="tagas">🔞 +18</span>':''}<h3 data-ver="${id}">${esc(x.n)}</h3><span class="p">${x.p?brl(x.p)+(u?'/un.':'/kg'):'Preço a confirmar'}</span></div>${bloco(id,x,u)}</div>`}).join('')||'<p class="vazio">Nenhum produto encontrado.</p>';
 }
 function assados(){
  $('asslist').innerHTML=CORTES.map((x,i)=>({x,i})).filter(o=>o.x.c==='Assados').map(({x,i})=>{const id='c'+i,v=qtd[id]||0;
@@ -472,7 +554,7 @@ function assados(){
 }
 function natal(){
  $('natlist').innerHTML=NATAL.map((x,i)=>{const id='n'+i,v=qtd[id]||0,u=x.u==='un';
-  return `<div class="item">${x.img?`<img class="foto" data-ver="${id}" src="${esc(x.img)}" alt="${esc(x.n)}" loading="lazy">`:''}<div class="r"><h3 data-ver="${id}">${esc(x.n)}</h3><span class="p">${brl(x.p)}${u?'/un.':'/kg'}</span></div>${bloco(id,x,u)}</div>`}).join('');
+  return `<div class="item">${x.img?`<img class="foto" data-ver="${id}" src="${esc(x.img)}" alt="${esc(x.n)}" loading="lazy">`:''}<div class="r"><span class="tagas">🔥 Assado</span><h3 data-ver="${id}">${esc(x.n)}</h3><span class="p">${brl(x.p)}${u?'/un.':'/kg'}</span></div>${bloco(id,x,u)}</div>`}).join('');
 }
 function kits(){if(!$('kitlist'))return;
  $('kitlist').innerHTML=KITS.map((k,i)=>{const id='k'+i;
@@ -482,10 +564,10 @@ function itens(){
  return Object.entries(qtd).filter(([,v])=>v>0).map(([id,v])=>{
   const t=id[0],rs=id.endsWith('$'),o=(t==='k'?KITS:t==='n'?NATAL:CORTES)[parseInt(id.slice(1))];
   if(!o||(!MOSTRAR_ASSADOS&&t==='c'&&o.c==='Assados'))return null;
-  const nome=t==='n'?o.n+' (Natal)':o.n;
+  const nome=t==='n'?o.n+' (assado de Natal)':o.n;
   if(rs)return {id,n:nome,q:brl(v),t:v,rs:1};
   const q=t==='k'?v+(v>1?' kits':' kit'):o.u==='un'?un(v):'≈ '+kg(v);
-  return {id,n:nome,q,t:v*o.p,ap:t!=='k'&&o.u!=='un'};
+  return {id,n:nome,q,t:v*o.p,ap:t!=='k'&&o.u!=='un',cf:t!=='k'&&!o.p};
  }).filter(Boolean);
 }
 const fmt=id=>{const t=id[0],o=t==='n'?NATAL[+id.slice(1)]:t==='c'?CORTES[+id.slice(1)]:null;return o&&o.u==='un'?un:t==='k'?(v=>v+(v>1?' kits':' kit')):kg};
@@ -498,7 +580,7 @@ function sacola(){
  $('bt').textContent=it.length+(it.length===1?' item':' itens')+(ap?' · valor aproximado':'');
  $('bv').dataset.p=$('cTot').dataset.p=ap?'≈ ':'';
  contar($('bv'),tot);
- $('cList').innerHTML=it.map(x=>`<div class="li"><div><b>${esc(x.n)}</b><small>${x.ap?'≈ ':''}${brl(x.t)}</small></div><div class="step"><button aria-label="Diminuir" data-m="${x.id}">−</button><span>${esc(x.q)}</span><button aria-label="Aumentar" data-p="${x.id}">+</button></div></div>`).join('');
+ $('cList').innerHTML=it.map(x=>`<div class="li"><div><b>${esc(x.n)}</b><small>${x.cf?'preço a confirmar':(x.ap?'≈ ':'')+brl(x.t)}</small></div><div class="step"><button aria-label="Diminuir" data-m="${x.id}">−</button><span>${esc(x.q)}</span><button aria-label="Aumentar" data-p="${x.id}">+</button></div></div>`).join('');
  contar($('cTot'),tot);
  form();
 }
@@ -509,11 +591,11 @@ function form(){
  $('pixN').classList.toggle('hid',pay!=='Pix');
  $('pixBox').classList.toggle('hid',pay!=='Pix');
  const it=itens(),tot=it.reduce((s,x)=>s+x.t,0);
- let m='Olá, Casa de Carnes Iquiririm! Quero fazer um pedido:\n\n'+it.map(x=>x.rs?`• ${x.q} de ${x.n} (por valor)`:`• ${x.ap?x.q.replace('≈ ','aprox. '):x.q} de ${x.n} (${x.ap?'≈ ':''}${brl(x.t)})`).join('\n')+(it.some(x=>x.ap)?`\n\n*Total aproximado: ${brl(tot)}*\n(o valor final é confirmado depois da pesagem)`:`\n\n*Total: ${brl(tot)}*`);
+ let m='Olá, Casa de Carnes Iquiririm! Quero fazer um pedido:\n\n'+it.map(x=>x.rs?`• ${x.q} de ${x.n} (por valor)`:`• ${x.ap?x.q.replace('≈ ','aprox. '):x.q} de ${x.n} (${x.cf?'preço a confirmar':(x.ap?'≈ ':'')+brl(x.t)})`).join('\n')+(it.some(x=>x.cf)?`\n\n(tem item com preço a confirmar, que não está somado no total)`:'')+(it.some(x=>x.ap)?`\n\n*Total aproximado: ${brl(tot)}*\n(o valor final é confirmado depois da pesagem)`:`\n\n*Total: ${brl(tot)}*`);
  if(obs.trim())m+=`\n\nObservações: ${obs.trim()}`;
  m+=`\n\nNome: ${$('cName').value.trim()}\n`+(mode==='Entrega'?`*ENTREGA* em: ${$('cAddr').value.trim()}`:'*RETIRADA* no açougue');
  m+=`\nPagamento: ${pay}`+(pay==='Pix'?' (chave CNPJ 04.534.682/0001-73)':'');
- if(pay==='Dinheiro'&&$('cTroco').value.trim())m+=` (troco pra R$ ${$('cTroco').value.trim()})`;
+ if(pay==='Dinheiro'&&$('cTroco').value.trim())m+=` (troco para R$ ${$('cTroco').value.trim()})`;
  $('enviar').href='https://wa.me/'+WHATS+'?text='+encodeURIComponent(m);
 }
 let last=null;
@@ -522,9 +604,9 @@ let pvId=null;
 function pvObj(id){const t=id[0],i=parseInt(id.slice(1));return t==='n'?NATAL[i]:CORTES[i]}
 function pvRender(){
  if(!pvId)return;const x=pvObj(pvId);if(!x)return;const u=x.u==='un';
- const cat=pvId[0]==='n'?'Tabela de Natal':x.c;
+ const cat=pvId[0]==='n'?'Tabela de Natal · já vem assado':x.c;
  $('pvB').innerHTML=(x.img?`<img class="pvimg" src="${esc(x.img)}" alt="${esc(x.n)}">`:'')+
-  `<span class="cat">${esc(cat)}</span><h2 id="pvT">${esc(x.n)}</h2><p class="pp">${brl(x.p)}${u?' por unidade':' o quilo'}</p>`+
+  `<span class="cat">${esc(cat)}</span><h2 id="pvT">${esc(x.n)}</h2><p class="pp">${x.p?brl(x.p)+(u?' por unidade':' o quilo'):'Preço a confirmar no WhatsApp'}</p>`+
   bloco(pvId,x,u)+(u?'':'<p class="hint">Na balança o peso nunca fica exato, então o valor é aproximado e confirmado no WhatsApp.</p>');
 }
 function abrirPV(id){last=document.activeElement;pvId=id;pvRender();$('pv').classList.add('on');document.body.classList.add('lock');$('pvX').focus()}
@@ -559,7 +641,7 @@ document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){cat=g.dataset.go;tabs();lista()}
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
- const passo=id=>id[0]==='k'||(id[0]==='n'&&NATAL[parseInt(id.slice(1))].u==='un')?1:.5;
+ const passo=id=>{if(id[0]==='k')return 1;const o=(id[0]==='n'?NATAL:CORTES)[parseInt(id.slice(1))];return o&&o.u==='un'?1:.5};
  if(d.c){cat=d.c;tabs();lista();return}
  if(d.add){ult=d.add;acao='add';qtd[d.add]=d.add.endsWith('$')?20:1;tudo();return}
  // por valor: de R$ 10 em R$ 10, mínimo R$ 10
@@ -583,7 +665,7 @@ $('ov').addEventListener('click',e=>{if(e.target===$('ov'))fechar()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('pv').classList.contains('on'))fecharPV();else if($('ov').classList.contains('on'))fechar()});
 $('pv').addEventListener('click',e=>{if(e.target===$('pv'))fecharPV()});
 $('enviar').addEventListener('click',e=>{
- let er='';if(!itens().length)er='Seu pedido está vazio.';else if(!$('cName').value.trim())er='Coloca seu nome, por favor.';else if(val('mode')==='Entrega'&&!$('cAddr').value.trim())er='Coloca o endereço da entrega.';
+ let er='';if(!itens().length)er='Seu pedido está vazio.';else if(!$('cName').value.trim())er='Informe seu nome, por favor.';else if(val('mode')==='Entrega'&&!$('cAddr').value.trim())er='Informe o endereço de entrega.';
  if(er){e.preventDefault();$('cErr').textContent=er;return}
  form();
 });
